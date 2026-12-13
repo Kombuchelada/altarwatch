@@ -1,0 +1,35 @@
+Recorded from a dedicated server's log on 2026-12-08, the players renamed and Steam ids cut;
+the CanKickBan line (an Admin's login) and the lines after 23:59 are written to match.
+[I 00:00:01,236] [OnlineProviderSteam] 'ConnectToPeers' (up)!
+[I 00:00:01,236] [OnlineProviderSteam] finished transition from 'Uninitialized' to 'InGame' (current='InGame')!
+[I 00:00:01,238] [Session] 'HostOnline' (up)!
+[I 00:00:01,238] [Session] finished transition from 'Lobby' to 'Host_Online' (current='Host_Online')!
+[I 00:01:00,840] [ecss] Stats:  Upd:1,411  (42.5ms)  Time:60,035ms  Total:2,597ms  Max:39ms  Avg:1.8ms  Ent:11,613  Pred:0
+[I 00:01:28,922] [server] Machine '1': Player '0(0)' logged in
+[I 00:01:28,924] [server] Player 'Ash Warden' logged in with Permissions:
+[I 00:01:28,924] 	 - CanAccessInventories
+[I 00:01:28,924] 	 - CanEditBase
+[I 00:01:28,924] 	 - CanEditWorld
+[I 00:01:28,924] 	 - CanExtendBase
+[I 00:01:28,924] 	 - CanReceiveEXP
+[I 00:01:30,621]   m#1(129): up 348 (899), down 8 (24), remote 345 (675), limit 603, lost 3, ping 85 ms, OperatingNormally
+[I 00:02:00,622]   m#1(129): up 213 (248), down 41 (60), remote 211 (250), limit 1,030, lost 5, ping 84 ms, OperatingNormally
+[I 00:02:00,622]   m#2(258): up 277 (396), down 6 (7), remote 281 (393), limit 498, lost 134, ping 52 ms, OperatingNormally
+[I 00:02:00,622] ---------------------------------------
+[I 00:02:02,045] [server] Machine '2': Player '1(1)' logged in
+[I 00:02:02,047] [server] Player 'Fern Runner' logged in with Permissions:
+[I 00:02:02,047] 	 - CanAccessInventories
+[I 00:02:02,047] 	 - CanEditBase
+[I 00:02:02,047] 	 - CanEditWorld
+[I 00:02:02,047] 	 - CanExtendBase
+[I 00:02:02,047] 	 - CanReceiveEXP
+[I 00:02:30,638]   m#1(129): up 230 (248), down 30 (48), remote 229 (256), limit 1,192, lost 5, ping 83 ms, OperatingNormally
+[I 00:02:30,638]   m#2(258): up 225 (255), down 45 (52), remote 226 (255), limit 981, lost 134, ping 51 ms, OperatingNormally
+[I 02:23:42,499] [server] Remove Player 'Ash Warden'
+[I 02:24:01,039] [ecss] Stats:  Upd:3,601  (16.7ms)  Time:60,017ms  Total:11,908ms  Max:22ms  Avg:3.3ms  Ent:31,920  Pred:0
+[I 23:59:40,100] [server] Machine '3': Player '2(2)' logged in
+[I 23:59:40,102] [server] Player 'Stone Keeper' logged in with Permissions:
+[I 23:59:40,102] 	 - CanKickBan
+[I 23:59:40,102] 	 - CanAccessInventories
+[I 23:59:40,102] 	 - CanEditWorld
+[I 00:00:10,622]   m#3(387): up 120 (130), down 20 (25), remote 118 (128), limit 900, lost 0, ping 31 ms, Congested

@@ -1,0 +1,45 @@
+# Altarwatch beside mornedhels/enshrouded-server.
+#
+#   DOCKER_GID=$(stat -c %g /var/run/docker.sock) docker compose -f mornedhels.compose.yaml up -d
+#
+# Then open http://<this machine>:8080.
+
+services:
+  enshrouded:
+    image: mornedhels/enshrouded-server:latest
+    container_name: enshrouded
+    restart: unless-stopped
+    ports:
+      - 15637:15637/udp
+    volumes:
+      - ./game:/opt/enshrouded
+    environment:
+      SERVER_NAME: My Enshrouded server
+      # ...the rest of the image's settings
+
+  altarwatch:
+    image: ghcr.io/kombuchelada/altarwatch:latest
+    container_name: altarwatch
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    # Lets Altarwatch use Docker's socket: CPU, memory, network, and the
+    # restart, stop and start buttons. Leave out the socket and this line
+    # for a page that only reads.
+    group_add:
+      - ${DOCKER_GID:?set DOCKER_GID to the group id of /var/run/docker.sock}
+    volumes:
+      - ./game:/server:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - altarwatch:/data
+    environment:
+      ALTARWATCH_QUERY: enshrouded:15637
+      ALTARWATCH_CONTAINER: enshrouded
+      # The address players type into the game, shown with a Copy button.
+      ALTARWATCH_JOIN: play.example.com:15637
+      # Turns on restart, stop and start, for whoever knows it. Leave it out
+      # to keep the page read-only.
+      ALTARWATCH_PASSWORD: ${ALTARWATCH_PASSWORD:-}
+
+volumes:
+  altarwatch:

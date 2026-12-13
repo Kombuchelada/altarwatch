@@ -1,0 +1,16 @@
+# A mirror: a public copy of the page, on any host that can run a container
+# (a VPS, Railway, Fly). The host pushes to it; it never connects back.
+# See docs/mirror.md.
+
+services:
+  altarwatch:
+    image: ghcr.io/kombuchelada/altarwatch:latest
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    environment:
+      ALTARWATCH_MODE: mirror
+      # The same long random token on both sides: openssl rand -hex 32
+      ALTARWATCH_MIRROR_TOKEN: ${ALTARWATCH_MIRROR_TOKEN:?}
+      # Optional: restart, stop and start from here too, if the host allows them.
+      ALTARWATCH_PASSWORD: ${ALTARWATCH_PASSWORD:-}

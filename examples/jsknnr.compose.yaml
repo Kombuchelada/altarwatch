@@ -1,0 +1,42 @@
+# Altarwatch beside jsknnr/enshrouded-server. That image keeps only the save
+# folder on a volume and writes its log to stdout, so Altarwatch reads the
+# save from the shared volume and the log through Docker's socket.
+#
+#   DOCKER_GID=$(stat -c %g /var/run/docker.sock) docker compose -f jsknnr.compose.yaml up -d
+#
+# Then open http://<this machine>:8080.
+
+services:
+  enshrouded:
+    image: sknnr/enshrouded-dedicated-server:latest
+    container_name: enshrouded
+    restart: unless-stopped
+    ports:
+      - 15637:15637/udp
+    volumes:
+      - enshrouded-persistent-data:/home/steam/enshrouded/savegame
+    environment:
+      SERVER_NAME: My Enshrouded server
+      # ...the rest of the image's settings
+
+  altarwatch:
+    image: ghcr.io/kombuchelada/altarwatch:latest
+    container_name: altarwatch
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    group_add:
+      - ${DOCKER_GID:?set DOCKER_GID to the group id of /var/run/docker.sock}
+    volumes:
+      - enshrouded-persistent-data:/server:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - altarwatch:/data
+    environment:
+      ALTARWATCH_QUERY: enshrouded:15637
+      ALTARWATCH_CONTAINER: enshrouded
+      ALTARWATCH_JOIN: play.example.com:15637
+      ALTARWATCH_PASSWORD: ${ALTARWATCH_PASSWORD:-}
+
+volumes:
+  enshrouded-persistent-data:
+  altarwatch:

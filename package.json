@@ -1,0 +1,38 @@
+{
+  "name": "altarwatch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A status page for your Enshrouded dedicated server: who's on, how it's running, and what you've built.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "dev": "vite",
+    "demo": "ALTARWATCH_DEMO=1 node server/main.ts",
+    "build": "vite build",
+    "start": "node server/main.ts",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:ui": "playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm test:ui"
+  },
+  "dependencies": {
+    "enshrouded-save": "file:../enshrouded-save"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.2.8",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

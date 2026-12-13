@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Altarwatch</Name>
+  <Repository>ghcr.io/kombuchelada/altarwatch:latest</Repository>
+  <Registry>https://github.com/Kombuchelada/altarwatch/pkgs/container/altarwatch</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Kombuchelada/altarwatch/issues</Support>
+  <Project>https://github.com/Kombuchelada/altarwatch</Project>
+  <Overview>A status page for your Enshrouded dedicated server. It shows whether the server is up and who is on, charts how it is running, and maps your Flame Altars with the blocks built at each, read from the world save. Restart, stop and start are optional, behind a password. Works beside any Enshrouded server container; point Server folder at that container's game folder.</Overview>
+  <Category>GameServers: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Kombuchelada/altarwatch/main/unraid/altarwatch.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Kombuchelada/altarwatch/main/unraid/altarwatch.png</Icon>
+  <ExtraParams>--user 0:0</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>An Enshrouded dedicated server container on the same Unraid server.</Requires>
+  <Config Name="Web port" Target="8080" Default="8080" Mode="tcp" Description="Where the page is served." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Server folder" Target="/server" Default="/mnt/user/appdata/enshrouded" Mode="ro" Description="The Enshrouded container's game folder (the one holding enshrouded_server.json, or its savegame folder). Read only." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/enshrouded</Config>
+  <Config Name="Query address" Target="ALTARWATCH_QUERY" Default="" Mode="" Description="The game's query port, as host:port. Use this Unraid server's address and the port the game container publishes, for example 192.168.1.10:15637." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Game container" Target="ALTARWATCH_CONTAINER" Default="enshrouded" Mode="" Description="The game container's name, exactly as Unraid's Docker tab shows it. Used for CPU, memory, network, the log when the image doesn't write one to disk, and restart, stop and start." Type="Variable" Display="always" Required="false" Mask="false">enshrouded</Config>
+  <Config Name="Join address" Target="ALTARWATCH_JOIN" Default="" Mode="" Description="The address players type into the game, shown on the page with a Copy button. Leave empty to show none." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Password" Target="ALTARWATCH_PASSWORD" Default="" Mode="" Description="Turns on restart, stop and start for whoever knows it. Leave empty for a page that only reads." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Docker socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Lets Altarwatch read the game container's CPU, memory, network and log, and restart, stop and start it. Remove for a page that only reads the save and the game's query port." Type="Path" Display="advanced" Required="false" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/altarwatch" Mode="rw" Description="Altarwatch's own files: the chart history and the first sighting of each altar, which blocks built are counted from." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/altarwatch</Config>
+  <Config Name="Mirror address" Target="ALTARWATCH_MIRROR_URL" Default="" Mode="" Description="Optional: a public mirror to push the page to, starting https://. See the project's docs/mirror.md." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Mirror token" Target="ALTARWATCH_MIRROR_TOKEN" Default="" Mode="" Description="The token the mirror was set up with." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Restarts from the mirror" Target="ALTARWATCH_MIRROR_CONTROLS" Default="false" Mode="" Description="true lets someone signed in on the mirror restart, stop and start this server. Needs Password and the Docker socket here, and a password on the mirror." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>
