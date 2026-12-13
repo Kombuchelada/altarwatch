@@ -33,3 +33,6 @@ changes on its own schedule, when the game updates its format.
 - A game update that changes the format is fixed and released in enshrouded-save, then
   picked up here by a dependency bump.
 - Altarwatch's tests don't re-test the format; enshrouded-save's own tests do.
+- Until enshrouded-save is on npm, `package.json` names its GitHub release's tarball by
+  address, and the lockfile pins its hash. A bump is a new address; once it's on npm, a
+  version range replaces it.

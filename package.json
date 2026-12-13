@@ -41,7 +41,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm test:ui"
   },
   "dependencies": {
-    "enshrouded-save": "file:../enshrouded-save"
+    "enshrouded-save": "https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^5.2.8",

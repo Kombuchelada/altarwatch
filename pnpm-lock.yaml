@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       enshrouded-save:
-        specifier: file:../enshrouded-save
-        version: file:../enshrouded-save
+        specifier: https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz
+        version: https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz
     devDependencies:
       '@fontsource-variable/archivo':
         specifier: ^5.2.8
@@ -685,8 +685,9 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  enshrouded-save@file:../enshrouded-save:
-    resolution: {directory: ../enshrouded-save, type: directory}
+  enshrouded-save@https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz:
+    resolution: {integrity: sha512-7XGgwsL6ud/3hYEUnld/YXkU1yhDGOkQMr0c9R7BCGgHVXNP8Pm8FBwBw2ezANsmIeKS8QsoWf+qkZGHwsMQSg==, tarball: https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz}
+    version: 0.1.0
     engines: {node: '>=24'}
     hasBin: true
 
@@ -1255,7 +1256,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  enshrouded-save@file:../enshrouded-save: {}
+  enshrouded-save@https://github.com/Kombuchelada/enshrouded-save/releases/download/v0.1.0/enshrouded-save-0.1.0.tgz: {}
 
   es-module-lexer@2.3.2: {}
 
