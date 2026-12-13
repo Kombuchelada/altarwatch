@@ -39,7 +39,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build site
         run: node scripts/build-site.ts
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/site
       - name: Deploy
