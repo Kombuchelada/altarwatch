@@ -1,22 +1,40 @@
 name: Release
 
-# A published GitHub release builds the image for amd64 and arm64 and pushes
-# it to ghcr.io/kombuchelada/altarwatch as the release's version and latest.
+# Pushing a v<version> tag builds the image for amd64 and arm64, pushes it to
+# ghcr.io/kombuchelada/altarwatch as <version>, <major>.<minor> and latest, and
+# publishes a GitHub release with the notes from CHANGELOG.md.
+# See docs/RELEASING.md.
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  push:
+    tags: ['v*']
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
-  image:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Check the tag against package.json and CHANGELOG.md
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          package="$(node -p 'require("./package.json").version')"
+          if [[ "$version" != "$package" ]]; then
+            echo "::error::Tag $TAG doesn't match package.json's version $package"
+            exit 1
+          fi
+          scripts/release-notes.sh "$version" > "$RUNNER_TEMP/notes.md"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
@@ -31,9 +49,9 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
-            type=raw,value=latest,enable=${{ github.event_name == 'release' }}
-            type=sha
-      - uses: docker/build-push-action@v6
+            type=raw,value=latest
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -42,3 +60,9 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "$TAG" --title "Altarwatch $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag

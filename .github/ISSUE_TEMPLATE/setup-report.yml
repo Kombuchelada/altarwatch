@@ -1,0 +1,58 @@
+name: Setup report
+description: Tell us whether Altarwatch works with your server, or what's missing
+title: "[Setup] <server image or install>"
+labels: [setup]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out passwords, tokens and anything else you wouldn't post publicly. Player names can be replaced.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - Everything shows
+        - Some parts are missing
+        - The page doesn't start
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Server image or install
+      placeholder: mornedhels/enshrouded-server:latest
+    validations:
+      required: true
+  - type: textarea
+    id: mounts
+    attributes:
+      label: How Altarwatch is run
+      description: Your Compose service or `docker run` line for Altarwatch, with secrets removed. Say whether Docker's socket is mounted.
+      render: yaml
+    validations:
+      required: true
+  - type: checkboxes
+    id: missing
+    attributes:
+      label: What's missing from the page
+      options:
+        - label: Up or down
+        - label: Who's on, ping, tick time
+        - label: The map, blocks built, objects placed
+        - label: The blocks built and objects placed charts
+        - label: CPU, memory, network
+        - label: Slots, difficulty, voice and text chat
+        - label: Restart, stop and start
+  - type: textarea
+    id: log
+    attributes:
+      label: Altarwatch's log
+      description: The first lines of `docker logs altarwatch`. They say what it reads and what it can't.
+      render: text
+  - type: textarea
+    id: files
+    attributes:
+      label: The game's folder
+      description: The output of `find <game folder> -maxdepth 3 -not -path '*/steamapps/*'`, if the save or log isn't found.
+      render: text

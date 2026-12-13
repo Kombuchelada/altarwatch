@@ -1,6 +1,7 @@
 {
   // One project: the server (server/, run by Node 24's type stripping, so
-  // erasable syntax only and explicit .ts imports), the page (web/), tests.
+  // erasable syntax only and explicit .ts imports), the page (web/), tests,
+  // and the scripts.
   "compilerOptions": {
     "target": "es2024",
     "lib": ["es2024", "dom", "dom.iterable"],
@@ -19,5 +20,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["server", "web", "test", "*.config.ts"]
+  "include": ["server", "web", "test", "scripts", "*.config.ts"]
 }

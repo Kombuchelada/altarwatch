@@ -9,3 +9,9 @@ docs
 unraid
 examples
 *.md
+site
+assets
+build
+coverage
+scripts
+.github

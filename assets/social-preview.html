@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- The social preview (1280x640), rendered by scripts/render-social-preview.ts, which puts
+     opening.png (the top of the demo page, shot fresh) and the font beside this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Archivo';
+        src: url(archivo.woff2) format('woff2-variations');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+      }
+      body {
+        background: #1f2130;
+        color: #c9cce0;
+        font-family: 'Archivo', sans-serif;
+        display: grid;
+        grid-template-columns: 540px 1fr;
+        align-items: center;
+        position: relative;
+      }
+      .words {
+        padding: 0 0 0 72px;
+        position: relative;
+        z-index: 1;
+      }
+      .name {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin: 0 0 34px;
+        font-size: 58px;
+        font-weight: 720;
+        font-stretch: 104%;
+        letter-spacing: -0.01em;
+        color: #eef0fa;
+      }
+      .name img {
+        width: 76px;
+        height: 76px;
+      }
+      .lead {
+        margin: 0 0 22px;
+        font-size: 32px;
+        line-height: 1.22;
+        font-weight: 560;
+        color: #eef0fa;
+        max-width: 15em;
+      }
+      .more {
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.4;
+        color: #8f94b5;
+        max-width: 21em;
+      }
+      .shot {
+        justify-self: end;
+        width: 690px;
+        height: 476px;
+        overflow: hidden;
+        border-radius: 18px 0 0 18px;
+        border: 1px solid #43476a;
+        border-right: 0;
+        background: #262838 url(opening.png) no-repeat;
+        background-size: auto 452px;
+        background-position: 28px 24px;
+        box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="words">
+      <p class="name"><img src="icon.svg" alt="" />Altarwatch</p>
+      <p class="lead">A status page for your Enshrouded dedicated server</p>
+      <p class="more">Who's on, how it's running, and a map of your Flame Altars, read from the world save.</p>
+    </div>
+    <div class="shot" role="img" aria-label="The top of the page: a lit flame beside 'Long Night is up.' and a map of the Flame Altars"></div>
+  </body>
+</html>

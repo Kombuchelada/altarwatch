@@ -1,0 +1,400 @@
+/* Altarwatch's site: the page's own "Shroud" look (web/styles.css). Blue-grey fog for the
+   ground, pale ash for text, and ember kept for fire. Archivo alone, bundled; its width
+   axis does the work of a second face. Links are underlined: meaning never rides on hue. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark;
+  --fog: #262838;
+  --fog-deep: #1f2130;
+  --mist: #30334a;
+  --line: #43476a;
+  --line-soft: #363a55;
+  --ash: #c9cce0;
+  --ash-strong: #eef0fa;
+  --dusk: #9a9fbf;
+  --ember: #f0a830;
+  --on-ember: #2a1a00;
+  --code: #1b1d2a;
+  --shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  --font: 'Archivo', system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --width: 72rem;
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --fog: #eceef5;
+    --fog-deep: #e1e4ee;
+    --mist: #f8f9fc;
+    --line: #c3c7da;
+    --line-soft: #d8dbe8;
+    --ash: #2c2f45;
+    --ash-strong: #15172a;
+    --dusk: #555977;
+    --ember: #c47a00;
+    --on-ember: #fffaf0;
+    --code: #f8f9fc;
+    --shadow: 0 24px 60px rgb(40 44 80 / 0.16);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ash);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ash-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ash-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ash-strong);
+  color: var(--fog);
+  border-radius: 6px;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  z-index: 10;
+}
+
+/* Header */
+
+.site-header {
+  padding: 1.25rem 0;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.site-header nav a {
+  color: var(--ash);
+}
+
+/* Hero */
+
+.hero {
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.hero__words {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ash-strong);
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.3rem, 5.4vw, 4rem);
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  max-width: 36rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border-radius: 8px;
+  background: var(--ember);
+  color: var(--on-ember);
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid var(--ember);
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--ash-strong);
+  border-color: var(--line);
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.fine {
+  margin: 0;
+  color: var(--dusk);
+  font-size: 0.95rem;
+  max-width: 28rem;
+}
+
+.hero__shot {
+  margin: 0;
+  padding: clamp(14px, 2.6vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--fog);
+  box-shadow: var(--shadow);
+}
+
+.hero__shot img {
+  display: block;
+  width: 100%;
+}
+
+/* Parts */
+
+.part {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  /* The rule spans the text, not the gutters. */
+  background: linear-gradient(var(--line-soft), var(--line-soft)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.part--single {
+  display: block;
+}
+
+.part--single > * {
+  max-width: var(--measure);
+}
+
+.part--single > pre {
+  max-width: 48rem;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-stretch: 106%;
+}
+
+h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.shows {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.shows > div {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.shows > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.shows dt {
+  color: var(--ash-strong);
+  font-weight: 650;
+  margin-bottom: 0.2rem;
+}
+
+.shows dd {
+  margin: 0;
+}
+
+.phone {
+  margin: 0;
+  width: min(300px, 32vw);
+}
+
+.phone img {
+  display: block;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+pre {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  background: var(--code);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+pre code {
+  font-size: 0.85rem;
+  color: var(--ash-strong);
+}
+
+.faq h3:first-child {
+  margin-top: 0;
+}
+
+/* Footer */
+
+.site-footer {
+  padding: 0 0 3rem;
+  color: var(--dusk);
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--ash);
+}
+
+.site-footer .wrap {
+  padding-top: 2rem;
+  background: linear-gradient(var(--line-soft), var(--line-soft)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px;
+}
+
+.site-footer p {
+  max-width: var(--measure);
+}
+
+@media (max-width: 52rem) {
+  .part {
+    grid-template-columns: 1fr;
+  }
+
+  .phone {
+    width: min(260px, 70vw);
+  }
+}
+
+/* On a phone, the hero shows the page as a phone shows it, and the second phone shot
+   would repeat it. */
+@media (max-width: 40rem) {
+  .hero__shot {
+    max-width: 330px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .phone {
+    display: none;
+  }
+}

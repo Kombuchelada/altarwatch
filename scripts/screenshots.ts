@@ -4,7 +4,8 @@
 //   pnpm build && node scripts/screenshots.ts [out-dir] [--full]
 //
 // Writes desktop-dark.png, desktop-light.png and phone-dark.png to out-dir
-// (default docs/screenshots). --full shoots whole pages instead, for review.
+// (default docs/screenshots), and opening-dark.png and opening-light.png: the top of the
+// page alone, sharp, for the project site. --full shoots whole pages instead, for review.
 
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
@@ -37,6 +38,14 @@ try {
     await page.waitForSelector('.opening');
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(out, `${name}.png`), fullPage: full });
+    await page.close();
+  }
+  for (const scheme of ['dark', 'light'] as const) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.waitForSelector('.opening');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.opening').screenshot({ path: join(out, `opening-${scheme}.png`) });
     await page.close();
   }
   await browser.close();

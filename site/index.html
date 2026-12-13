@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Altarwatch: a status page for your Enshrouded dedicated server</title>
+    <meta name="description" content="Free, open-source status page for an Enshrouded dedicated server: whether it's up, who's on, how it's running, and a map of your Flame Altars with the blocks built, read from the world save. Docker and Unraid.">
+    <link rel="canonical" href="https://kombuchelada.github.io/altarwatch/">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#262838" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eceef5" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="apple-touch-icon" href="images/icon.png">
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Altarwatch">
+    <meta property="og:title" content="Altarwatch: a status page for your Enshrouded dedicated server">
+    <meta property="og:description" content="Whether your Enshrouded server is up and who's on, how it's running, and a map of your Flame Altars with what's been built at them, read from the world save.">
+    <meta property="og:url" content="https://kombuchelada.github.io/altarwatch/">
+    <meta property="og:image" content="https://kombuchelada.github.io/altarwatch/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Altarwatch: a status page for your Enshrouded dedicated server, beside the top of the page with a lit flame, the headline 'Long Night is up.' and a map of Flame Altars">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Altarwatch: a status page for your Enshrouded dedicated server">
+    <meta name="twitter:description" content="Whether your Enshrouded server is up and who's on, how it's running, and a map of your Flame Altars with what's been built at them, read from the world save.">
+    <meta name="twitter:image" content="https://kombuchelada.github.io/altarwatch/images/social-preview.png">
+    <meta name="twitter:image:alt" content="Altarwatch: a status page for your Enshrouded dedicated server, beside the top of the page with a lit flame, the headline 'Long Night is up.' and a map of Flame Altars">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Altarwatch",
+        "description": "A free, open-source status page for an Enshrouded dedicated server: whether it's up, who's on, how it's running, and a map of the Flame Altars with the blocks built, read from the world save. Runs as a Docker container beside the game, or on Unraid.",
+        "url": "https://kombuchelada.github.io/altarwatch/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux (Docker), amd64 or arm64",
+        "downloadUrl": "https://github.com/Kombuchelada/altarwatch/pkgs/container/altarwatch",
+        "image": "https://kombuchelada.github.io/altarwatch/images/social-preview.png",
+        "screenshot": "https://kombuchelada.github.io/altarwatch/images/desktop-dark.png",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "sameAs": "https://github.com/Kombuchelada/altarwatch",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Altarwatch need Docker's socket?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Without it you still get the server's state, players and the world. You lose CPU, memory and network, the difference between stopped and not answering, the log on images that write it to stdout, and restart, stop and start. The socket is root on the host, so mount it only if you want those." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Altarwatch change my server or my world?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It can't change your world: the game's folder is mounted read-only and Altarwatch writes only to its own data folder. It can restart, stop and start the server's container only if you set a password and mount Docker's socket." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Enshrouded server images does it work with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Altarwatch knows where mornedhels/enshrouded-server, jsknnr/enshrouded-server and a plain SteamCMD install keep their files, and has been run against a mornedhels server. Others will work if they keep enshrouded_server.json and the savegame folder in the usual places; if not, each path can be set outright." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is blocks built lower than the blocks in my base?",
+            "acceptedAnswer": { "@type": "Answer", "text": "An altar's area also holds the ruins the world was generated with, so a raw count would credit your players with every ruined wall. Altarwatch counts the change since it first saw each altar's area, starting from the oldest backup it finds. Blocks taken down count against it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can anyone who opens the page restart the server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Restart, stop and start appear only when you set a password, and need it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Altarwatch run on Unraid, or on arm64?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes to both. There's an Unraid template, and the image is built for amd64 and arm64. The Enshrouded server itself needs x86, so on arm64 Altarwatch is most useful as a mirror." }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="./">
+          <img src="images/icon.svg" width="36" height="36" alt="">
+          <span>Altarwatch</span>
+        </a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#shows">What it shows</a></li>
+            <li><a href="#run">Run it</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://github.com/Kombuchelada/altarwatch">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero__words">
+          <h1>A status page for your Enshrouded server</h1>
+          <p class="lead">Whether it's up and who's on, how it's running, and a map of your Flame Altars with what's been built at them, read straight from the world save.</p>
+          <p class="actions">
+            <a class="button" href="#run">Run it with Docker</a>
+            <a class="button button--quiet" href="https://github.com/Kombuchelada/altarwatch">Source on GitHub</a>
+          </p>
+          <p class="fine">Free and open source. One small container beside the game's, with the game's folder mounted read-only.</p>
+        </div>
+        <figure class="hero__shot">
+          <picture>
+            <source media="(max-width: 40rem)" srcset="images/phone-dark.png" width="780" height="1688">
+            <source media="(prefers-color-scheme: light)" srcset="images/opening-light.png">
+            <img src="images/opening-dark.png" width="2288" height="1564" alt="Altarwatch: a lit flame beside the headline 'Long Night is up.', two players with their ping, the join address, and a map of nine Flame Altars">
+          </picture>
+        </figure>
+      </section>
+
+      <section id="shows" class="part wrap">
+        <div class="part__text">
+          <h2>What it shows</h2>
+          <dl class="shows">
+            <div>
+              <dt>Up or down</dt>
+              <dd>As a flame: lit and moving while the server answers, a pulsing outline while it starts or restarts, a still outline when it's off. The headline says the same in words.</dd>
+            </div>
+            <div>
+              <dt>Who's on</dt>
+              <dd>How long each player has been on, and their ping, from the game's log.</dd>
+            </div>
+            <div>
+              <dt>The world</dt>
+              <dd>Every Flame Altar at its true place and size, the blocks built and objects placed, and the villagers rescued. With the server's backups, how those grew over the week.</dd>
+            </div>
+            <div>
+              <dt>How it's running</dt>
+              <dd>Players, tick time, CPU, memory, network and ping, from the last hour to the last week, in the viewer's own time zone. Every chart can be shown as a table.</dd>
+            </div>
+            <div>
+              <dt>Restart, stop and start</dt>
+              <dd>Only if you set a password.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="phone">
+          <img src="images/phone-dark.png" width="780" height="1688" alt="Altarwatch on a phone: the flame and headline, the join address, who's on, and the map" loading="lazy">
+        </figure>
+      </section>
+
+      <section id="built" class="part part--single wrap">
+        <h2>Blocks built, not ruins</h2>
+        <p>An altar's area also holds the ruins the world was generated with, so a raw count of the blocks there would credit your players with every ruined wall. Altarwatch counts the change since it first saw each altar's area instead, starting from the oldest backup it finds. Blocks taken down count against it.</p>
+        <p>The save is decoded by <a href="https://github.com/Kombuchelada/enshrouded-save">enshrouded-save</a>, a library and command line tool of its own, with the file format written up.</p>
+      </section>
+
+      <section id="run" class="part part--single wrap">
+        <h2>Run it</h2>
+        <p>With Docker Compose, beside the game's container. Docker's socket is optional: it adds CPU, memory and network, and the restart button.</p>
+        <pre><code>services:
+  altarwatch:
+    image: ghcr.io/kombuchelada/altarwatch:latest
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    group_add:
+      - "${DOCKER_GID}"   # stat -c %g /var/run/docker.sock
+    volumes:
+      - ./game:/server:ro                               # the game's folder
+      - /var/run/docker.sock:/var/run/docker.sock:ro    # optional
+      - altarwatch:/data
+    environment:
+      ALTARWATCH_QUERY: enshrouded:15637
+      ALTARWATCH_CONTAINER: enshrouded
+      ALTARWATCH_JOIN: play.example.com:15637
+volumes:
+  altarwatch:</code></pre>
+        <p>There are complete files for <a href="https://github.com/Kombuchelada/altarwatch/blob/main/examples/mornedhels.compose.yaml">mornedhels/enshrouded-server</a> and <a href="https://github.com/Kombuchelada/altarwatch/blob/main/examples/jsknnr.compose.yaml">jsknnr/enshrouded-server</a>, and every setting is in <a href="https://github.com/Kombuchelada/altarwatch/blob/main/docs/configuration.md">the configuration guide</a>.</p>
+
+        <h3>On Unraid</h3>
+        <p>Install Altarwatch from Community Applications, or add <a href="https://github.com/Kombuchelada/altarwatch/blob/main/unraid/altarwatch.xml">the template</a> yourself. Point Server folder at the game container's folder and Query address at the game's query port.</p>
+
+        <h3>Without a server</h3>
+        <p>Demo mode shows a made-up server. The password <code>demo</code> lets you try the restart button, which changes nothing.</p>
+        <pre><code>docker run --rm -p 8080:8080 \
+  -e ALTARWATCH_DEMO=1 -e ALTARWATCH_PASSWORD=demo \
+  ghcr.io/kombuchelada/altarwatch</code></pre>
+      </section>
+
+      <section id="mirror" class="part part--single wrap">
+        <h2>A public copy, with nothing opened at home</h2>
+        <p>If the server is on a home network your players can't reach, run a second Altarwatch somewhere public in mirror mode: a small VPS, Railway or Fly. The host pushes to it every five seconds and the mirror never connects back, so nothing at home is opened to the internet. Restarts from the mirror are off unless both sides turn them on.</p>
+        <p><a href="https://github.com/Kombuchelada/altarwatch/blob/main/docs/mirror.md">Setting up a mirror</a></p>
+      </section>
+
+      <section id="faq" class="part part--single wrap">
+        <h2>FAQ</h2>
+        <div class="faq">
+          <h3>Does it need Docker's socket?</h3>
+          <p>No. Without it you still get the server's state, players and the world. You lose CPU, memory and network, the difference between "stopped" and "not answering", the log on images that write it to stdout, and restart, stop and start. The socket is root on the host, so mount it only if you want those.</p>
+
+          <h3>Can it change my server or my world?</h3>
+          <p>It can't change your world: the game's folder is mounted read-only and Altarwatch writes only to its own data folder. It can restart, stop and start the server's container only if you set a password and mount Docker's socket.</p>
+
+          <h3>Which server images does it work with?</h3>
+          <p>Altarwatch knows where mornedhels/enshrouded-server, jsknnr/enshrouded-server and a plain SteamCMD install keep their files, and has been run against a mornedhels server. Others will work if they keep <code>enshrouded_server.json</code> and the <code>savegame</code> folder in the usual places; if not, each path can be set outright. If yours doesn't work, <a href="https://github.com/Kombuchelada/altarwatch/issues/new?template=setup-report.yml">open a setup report</a>.</p>
+
+          <h3>Why is "blocks built" lower than the blocks in my base?</h3>
+          <p>An altar's area also holds the ruins the world was generated with, so Altarwatch counts the change since it first saw each area, starting from the oldest backup it finds. Blocks taken down count against it.</p>
+
+          <h3>Can anyone who opens the page restart the server?</h3>
+          <p>No. Restart, stop and start appear only when you set a password, and need it.</p>
+
+          <h3>Does it run on Unraid, or on arm64?</h3>
+          <p>Yes to both. There's an Unraid template, and the image is built for amd64 and arm64. The Enshrouded server itself needs x86, so on arm64 Altarwatch is most useful as a mirror.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Altarwatch is MIT licensed. <a href="https://github.com/Kombuchelada/altarwatch/blob/main/docs/HOW_IT_WAS_BUILT.md">How it was built</a>.</p>
+        <p>Enshrouded is a trademark of Keen Games GmbH. Altarwatch is a fan project, not made or endorsed by Keen Games.</p>
+      </div>
+    </footer>
+  </body>
+</html>
