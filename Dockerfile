@@ -2,7 +2,7 @@
 # The server is plain TypeScript run by Node's type stripping: no compile step,
 # and the only package it needs at run time is enshrouded-save.
 
-FROM node:24-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
@@ -12,7 +12,7 @@ COPY web web
 COPY server/types.ts server/types.ts
 RUN pnpm build && pnpm prune --prod --ignore-scripts
 
-FROM node:24-slim
+FROM node:26-slim
 LABEL org.opencontainers.image.title="Altarwatch" \
       org.opencontainers.image.description="A status page for an Enshrouded dedicated server: who's on, how it's running, and what you've built." \
       org.opencontainers.image.source="https://github.com/Kombuchelada/altarwatch" \
