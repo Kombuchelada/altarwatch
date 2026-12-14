@@ -1,6 +1,6 @@
 // Assembles the project site (https://kombuchelada.github.io/altarwatch/) into a static
-// directory: everything under site/, plus the screenshots, the icon, the social preview,
-// and the font from node_modules.
+// directory: everything under site/ (including site/kit/, the shared Kombuchelada kit with its
+// font), plus the screenshots, the icon and the social preview.
 //
 //   node scripts/build-site.ts [out-dir]   default: build/site, which is cleared first
 //
@@ -22,12 +22,9 @@ else if (existsSync(out) && readdirSync(out).length > 0) {
 }
 
 mkdirSync(join(out, 'images'), { recursive: true });
-mkdirSync(join(out, 'fonts'), { recursive: true });
 cpSync(join(root, 'site'), out, { recursive: true });
 for (const shot of ['desktop-dark.png', 'opening-dark.png', 'opening-light.png', 'phone-dark.png']) cpSync(join(root, 'docs/screenshots', shot), join(out, 'images', shot));
 for (const image of ['icon.png', 'social-preview.png']) cpSync(join(root, 'docs/images', image), join(out, 'images', image));
 cpSync(join(root, 'assets/icon.svg'), join(out, 'images/icon.svg'));
-const fonts = join(root, 'node_modules/@fontsource-variable/archivo/files');
-for (const font of ['archivo-latin-wdth-normal.woff2', 'archivo-latin-ext-wdth-normal.woff2']) cpSync(join(fonts, font), join(out, 'fonts', font));
 
 console.log(`Site written to ${out}`);

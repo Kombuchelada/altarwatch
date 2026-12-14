@@ -1,0 +1,24 @@
+/* Altarwatch's additions to the Kombuchelada kit (kit/kombuchelada.css, never edited here).
+   Kit tokens only, so dark mode keeps working. */
+
+:root { --accent: #f0a830; } /* the flame in the icon */
+
+/* What it shows: the cells beside the phone shot. Where the kit stacks .k-split (760px),
+   the phone shot goes: stacked, it would only repeat the screenshot above. */
+.aw-shows .k-cells { margin: 0; }
+.aw-phone { margin: 0; }
+.aw-phone img { display: block; border-radius: 28px; border: 1px solid var(--rule); }
+@media (min-width: 761px) { .aw-shows { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); align-items: center; } }
+@media (max-width: 760px) { .aw-phone { display: none; } }
+
+/* The long Compose file reads better at a code measure than across the page. */
+.aw-compose { max-width: 52rem; }
+.aw-more { margin-top: .5rem; }
+.aw-more h3 { margin: 1.25rem 0 .5rem; }
+.aw-more p { color: var(--text-2); }
+.aw-more > div > :last-child { margin-bottom: 0; }
+
+/* On a phone the product visual is the phone shot. */
+@media (max-width: 40rem) {
+  .aw-visual img { max-width: 330px; margin: 0 auto; border-radius: 24px; }
+}
