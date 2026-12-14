@@ -190,6 +190,14 @@ publishes a GitHub release with the notes from [CHANGELOG.md](CHANGELOG.md). See
 Enshrouded is a trademark of Keen Games GmbH. Altarwatch is a fan project, not made or
 endorsed by Keen Games.
 
+## Support
+
+- **Questions and ideas:** ask in [Discussions](https://github.com/Kombuchelada/kombuchelada.github.io/discussions), one forum for all my projects.
+- **Bugs:** [open an issue](https://github.com/Kombuchelada/altarwatch/issues/new/choose).
+- **No GitHub account:** [other ways to reach me](https://kombuchelada.github.io/#help).
+
+If Altarwatch is useful to you, you can [support my work on Ko-fi](https://ko-fi.com/captain_dan).
+
 ## License
 
 [MIT](LICENSE)

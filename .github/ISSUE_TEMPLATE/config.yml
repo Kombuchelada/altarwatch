@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question
+    url: https://github.com/Kombuchelada/kombuchelada.github.io/discussions
+    about: Questions, ideas and "is this supposed to happen?" go here. One forum covers all my projects.
   - name: Report a security problem
     url: https://github.com/Kombuchelada/altarwatch/security/advisories/new
     about: Privately, rather than in a public issue.
