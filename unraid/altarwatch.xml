@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/Kombuchelada/altarwatch/issues</Support>
+  <Support>https://forums.unraid.net/topic/201612-support-altarwatch-a-status-page-for-your-enshrouded-server/</Support>
   <Project>https://github.com/Kombuchelada/altarwatch</Project>
   <Overview>A status page for your Enshrouded dedicated server. It shows whether the server is up and who is on, charts how it is running, and maps your Flame Altars with the blocks built at each, read from the world save. Restart, stop and start are optional, behind a password. Works beside any Enshrouded server container; point Server folder at that container's game folder.</Overview>
   <Category>GameServers: Tools:</Category>

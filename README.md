@@ -84,9 +84,11 @@ Complete files for each image are in [examples/](examples/). Every setting is in
 
 ### Unraid
 
-Install Altarwatch from Community Applications, or add
+Altarwatch is on its way into Community Applications; until it's listed, add
 [unraid/altarwatch.xml](unraid/altarwatch.xml) as a template. Point **Server folder** at the
-game container's folder and **Query address** at the game's query port.
+game container's folder and **Query address** at the game's query port. Questions about the
+Unraid setup go in the
+[support thread](https://forums.unraid.net/topic/201612-support-altarwatch-a-status-page-for-your-enshrouded-server/).
 
 ### Try it without a server
 

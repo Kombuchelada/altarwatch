@@ -9,6 +9,10 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+### Changed
+
+- The Unraid template's support link is now the Unraid forum's support thread, not GitHub issues.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
