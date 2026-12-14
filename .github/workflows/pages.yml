@@ -30,9 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # The build needs no packages: the font comes with the kit in site/kit/.
+      # setup-node would otherwise see packageManager in package.json and look for pnpm.
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false
       - uses: actions/configure-pages@v5
       - name: Build site
         run: node scripts/build-site.ts
