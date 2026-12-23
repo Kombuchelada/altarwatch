@@ -177,7 +177,7 @@ node scripts/screenshots.ts   # the screenshots above, from the demo
 node scripts/build-site.ts    # the project site, into build/site
 ```
 
-[AGENTS.md](AGENTS.md) has the layout of the code and the behaviour that's a contract.
+[AGENTS.md](AGENTS.md) has the behaviour that's a contract.
 
 ### Releases
 
