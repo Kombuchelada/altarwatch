@@ -8,33 +8,6 @@ the page is React and Vite. Reading the world save is the
 [enshrouded-save](https://github.com/Kombuchelada/enshrouded-save) package's job
 ([ADR 0006](docs/adr/0006-save-reading-in-its-own-package.md)).
 
-## Layout
-
-```text
-server/main.ts         reads the config, starts host, demo or mirror mode
-server/config.ts       the environment variables (docs/configuration.md lists them)
-server/types.ts        the /api shapes, shared with the page
-server/http.ts         routes, static files, security headers, same-origin checks
-server/auth.ts         the password, signed session cookie, wrong-password limit
-server/sampler.ts      the host: samples every 5 s, slow reads every 60 s
-server/layout.ts       finds the config, save, log and backups in the game's folder
-server/probe.ts        Docker container and stats, the game's A2S query, backups, settings
-server/docker.ts       Docker's Engine API over the unix socket, and its log stream
-server/log.ts          reads the game's log: who's on, links, tick, joins and leaves
-server/save-reader.ts  the world from the save and backups; blocks built's baseline
-server/history.ts      chart history: raw samples and per-minute rollups
-server/control.ts      restart, stop and start through Docker
-server/relay.ts        the host's push to a mirror
-server/mirror.ts       the mirror's side of it
-server/demo.ts         demo mode's made-up server
-web/                   the page (App.tsx top to bottom; AltarMap, Flame, charts, Power)
-test/*.test.ts         vitest: log, history, layout, config, host and mirror over HTTP
-test/ui/               Playwright against demo mode, desktop and phone
-site/                  the project site (GitHub Pages); scripts/build-site.ts assembles it
-examples/, unraid/     Compose files and the Unraid template
-docs/                  configuration, mirror, releasing, design records
-```
-
 ## Checks
 
 Run these before every push. CI (`.github/workflows/ci.yml`) is the full list: when it gains
