@@ -1,0 +1,56 @@
+# Prometheus and Grafana for Altarwatch, for when you don't run them yet.
+#
+# Use it together with the Compose file Altarwatch is in:
+#
+#   docker compose -f mornedhels.compose.yaml -f grafana.compose.yaml up -d
+#
+# Then open http://<this machine>:3000, sign in as admin / admin (Grafana asks
+# for a new password), and import ../grafana/enshrouded.json: Dashboards, New,
+# Import. Prometheus is already set up as the data source.
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=1y     # how long the history is kept
+    configs:
+      - source: prometheus
+        target: /etc/prometheus/prometheus.yml
+    volumes:
+      - prometheus:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    configs:
+      - source: grafana-datasource
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+    volumes:
+      - grafana:/var/lib/grafana
+
+configs:
+  prometheus:
+    content: |
+      global:
+        scrape_interval: 15s
+      scrape_configs:
+        - job_name: altarwatch
+          static_configs:
+            - targets: ['altarwatch:8080']
+  grafana-datasource:
+    content: |
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          url: http://prometheus:9090
+          isDefault: true
+
+volumes:
+  prometheus:
+  grafana:

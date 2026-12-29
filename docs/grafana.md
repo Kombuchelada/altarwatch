@@ -7,24 +7,27 @@ password in front of the page at your proxy, cover `/metrics` too.
 
 ## Set it up
 
-1. Have Prometheus read Altarwatch. In `prometheus.yml`, with the address you open the page at:
-
-   ```yaml
-   scrape_configs:
-     - job_name: altarwatch
-       static_configs:
-         - targets: ['altarwatch:8080']
-   ```
-
-2. In Grafana (11 or later), choose **Dashboards → New → Import** and upload
-   [grafana/enshrouded.json](../grafana/enshrouded.json). Pick your Prometheus data source at
-   the top of the dashboard.
+The steps are in the [README](../README.md#grafana). To start from nothing, use
+[examples/grafana.compose.yaml](../examples/grafana.compose.yaml) with the Compose file
+Altarwatch is in: it adds Prometheus, set to read Altarwatch, and Grafana, set to read Prometheus.
 
 Charts start when Prometheus does. Altarwatch reads the server every five seconds and the world
 once a minute, so a `scrape_interval` of 15 seconds or more loses little.
 
 A [mirror](mirror.md) has `/metrics` too. When its host stops reporting, it leaves out every
 `enshrouded_` metric rather than repeat old readings.
+
+## When the dashboard is empty
+
+- **Open `/metrics` on Altarwatch's address** (`http://192.168.1.10:8080/metrics`). You should see
+  lines starting `enshrouded_`. If you get Altarwatch's page instead, it's older than 0.2.0.
+- **In Prometheus, look at Status → Target health.** `altarwatch` should be up. If it isn't,
+  Prometheus can't reach that address: inside a container, `localhost` is the container itself, so
+  use the machine's address, or the container's name when both share a Docker network.
+- **In Grafana, check the time range and the Data source** at the top of the dashboard. Nothing
+  shows for the time before Prometheus was set up.
+- **Only CPU, memory and network are missing?** They need Docker's socket: see
+  [configuration.md](configuration.md#what-it-reads-and-what-each-part-of-the-page-needs).
 
 ## Alerts worth having
 

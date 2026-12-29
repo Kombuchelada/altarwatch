@@ -107,10 +107,39 @@ off unless both sides turn them on. See [docs/mirror.md](docs/mirror.md).
 
 ## Grafana
 
-Altarwatch gives its readings to Prometheus at `/metrics`, and
-[grafana/enshrouded.json](grafana/enshrouded.json) is a dashboard made for them: who's been on,
-how the server runs, the Flame Altars on a map, and what's been built. It also lets you alert
-when the server is down or a backup is late. See [docs/grafana.md](docs/grafana.md).
+If you use Grafana, you can have your Enshrouded server in it: who's been on, how the server
+runs, the Flame Altars on a map, and what's been built, for as far back as you keep it. You can
+also be told when the server goes down or a backup is late.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/grafana-dark.png">
+    <img src="docs/screenshots/grafana-light.png" width="760" alt="The Grafana dashboard with a week of a made-up server: up with two players on, a timeline of who was on, tick time, ping, CPU, memory and network, nine Flame Altars on a map, and blocks built and objects placed over time">
+  </picture>
+</p>
+
+You need Altarwatch 0.2.0 or later, Prometheus, and Grafana 11 or later. Altarwatch gives its
+readings at `/metrics` with nothing to turn on.
+
+1. **Point Prometheus at Altarwatch.** Add this to `prometheus.yml`, with the address you open
+   Altarwatch at, and restart Prometheus:
+
+   ```yaml
+   scrape_configs:
+     - job_name: altarwatch
+       static_configs:
+         - targets: ['192.168.1.10:8080']
+   ```
+
+2. **Import the dashboard.** Download
+   [enshrouded.json](https://raw.githubusercontent.com/Kombuchelada/altarwatch/main/grafana/enshrouded.json)
+   (right-click, **Save link as**). In Grafana, choose **Dashboards → New → Import** and upload it.
+3. **Pick your Prometheus** under **Data source** at the top of the dashboard. The charts fill in
+   from then on.
+
+Don't have Prometheus and Grafana yet? [examples/grafana.compose.yaml](examples/grafana.compose.yaml)
+runs both beside Altarwatch. [docs/grafana.md](docs/grafana.md) lists every metric, with alerts
+to copy and what to check when the dashboard is empty.
 
 ## How it works
 
