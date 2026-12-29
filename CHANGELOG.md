@@ -9,9 +9,11 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 ### Added
 
-- `/metrics`: the server and its world as Prometheus metrics, for Grafana and alerts, with a ready-made Grafana dashboard ([docs/grafana.md](https://github.com/Kombuchelada/altarwatch/blob/main/docs/grafana.md)). It's always on and says nothing the page doesn't.
+- `/metrics`: the server and its world as Prometheus metrics, for Grafana and alerts, with a ready-made Grafana dashboard. The [README](https://github.com/Kombuchelada/altarwatch#grafana) says how to add it. It's always on and says nothing the page doesn't.
 
 ### Changed
 
@@ -34,5 +36,6 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 - Finds the files of the mornedhels and jsknnr images and of a plain SteamCMD install, and reads the game's log from Docker when the image writes it to stdout.
 - Demo mode with a made-up server, an Unraid template, and Compose examples.
 
-[Unreleased]: https://github.com/Kombuchelada/altarwatch/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Kombuchelada/altarwatch/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Kombuchelada/altarwatch/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Kombuchelada/altarwatch/releases/tag/v0.1.0
