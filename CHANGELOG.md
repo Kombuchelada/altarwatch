@@ -9,6 +9,10 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+### Fixed
+
+- The page no longer flickers to "not answering" or a gap in the charts for a few seconds at a time while the server is up. With Docker's socket mounted, roughly one reading in seven could fail for no reason.
+
 ### Changed
 
 - The Unraid template's support link is now the Unraid forum's support thread, not GitHub issues.
