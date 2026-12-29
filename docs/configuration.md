@@ -15,7 +15,8 @@ start and, if one is wrong, says which and stops.
 | Restart, stop and start | Docker's socket and `ALTARWATCH_PASSWORD` |
 | Slots, difficulty, voice and text chat | `enshrouded_server.json`, in the server folder |
 
-Anything it can't read is left off the page rather than shown empty.
+Anything it can't read is left off the page rather than shown empty. The same readings are at
+`/metrics` for Prometheus and Grafana: see [grafana.md](grafana.md).
 
 ## Host mode (the default)
 

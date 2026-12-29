@@ -35,6 +35,9 @@ page with hot reload and proxies `/api` to it.
   it doesn't know and fields that are missing.
 - **The host-to-mirror push** (`IngestBody` and `IngestAnswer` in `server/relay.ts`) is a
   protocol between versions. Add optional fields; don't rename or remove them.
+- **The metric names, labels and units at `/metrics`** (`server/metrics.ts`), listed in
+  [docs/grafana.md](docs/grafana.md): people's dashboards and alerts depend on them. Add, but
+  don't rename or remove one. `grafana/enshrouded.json` may ask only for metrics that exist.
 - **Restart, stop and start are off without `ALTARWATCH_PASSWORD`**, and from a mirror only
   when the host sets `ALTARWATCH_MIRROR_CONTROLS` and the mirror has a password too
   ([ADR 0002](docs/adr/0002-controls-off-by-default.md)). `test/mirror.test.ts` holds this.

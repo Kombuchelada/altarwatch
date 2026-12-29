@@ -9,13 +9,17 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- The page no longer flickers to "not answering" or a gap in the charts for a few seconds at a time while the server is up. With Docker's socket mounted, roughly one reading in seven could fail for no reason.
+- `/metrics`: the server and its world as Prometheus metrics, for Grafana and alerts, with a ready-made Grafana dashboard ([docs/grafana.md](https://github.com/Kombuchelada/altarwatch/blob/main/docs/grafana.md)). It's always on and says nothing the page doesn't.
 
 ### Changed
 
 - The Unraid template's support link is now the Unraid forum's support thread, not GitHub issues.
+
+### Fixed
+
+- The page no longer flickers to "not answering" or a gap in the charts for a few seconds at a time while the server is up. With Docker's socket mounted, roughly one reading in seven could fail for no reason.
 
 ## [0.1.0] - 2026-12-13
 

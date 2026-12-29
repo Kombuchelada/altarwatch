@@ -4,7 +4,8 @@
 
 - **The page is public by design.** Anyone who can reach it sees the server's state, who is
   on and for how long, the join address if you set one, and the world's statistics. Put it
-  behind your own proxy or VPN if that's more than you want to share.
+  behind your own proxy or VPN if that's more than you want to share. `/metrics` gives the
+  same facts to Prometheus, so it goes behind the same door.
 - **Restart, stop and start** exist only when `ALTARWATCH_PASSWORD` is set. A correct
   password gets an `HttpOnly`, `SameSite=Strict` session cookie for 30 days, signed with an
   HMAC and marked `Secure` when the page is reached over HTTPS (directly or with
