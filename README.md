@@ -131,9 +131,11 @@ readings at `/metrics` with nothing to turn on.
          - targets: ['192.168.1.10:8080']
    ```
 
-2. **Import the dashboard.** Download
+2. **Import the dashboard.** In Grafana, choose **Dashboards → New → Import**, enter `26310` and
+   choose **Load**. That's its number [on grafana.com](https://grafana.com/grafana/dashboards/26310).
+   If your Grafana can't reach the internet, upload
    [enshrouded.json](https://raw.githubusercontent.com/Kombuchelada/altarwatch/main/grafana/enshrouded.json)
-   (right-click, **Save link as**). In Grafana, choose **Dashboards → New → Import** and upload it.
+   there instead (right-click, **Save link as**).
 3. **Pick your Prometheus** under **Data source** at the top of the dashboard. The charts fill in
    from then on.
 

@@ -43,3 +43,10 @@ visibility**, **Public**. Until then, `docker pull` asks for a login.
 [`unraid/altarwatch.xml`](../unraid/altarwatch.xml) pulls `latest`, so a release needs no
 change to it. Community Applications reads the template from `main`; change it there when a
 setting is added or renamed.
+
+## The Grafana dashboard
+
+`grafana/enshrouded.json` is also on grafana.com as
+[26310](https://grafana.com/grafana/dashboards/26310), and nothing updates that copy by itself.
+When a release changes the file, sign in to grafana.com, open **My Dashboards**, and upload the
+new file to that dashboard as a new revision, so its number stays the same.
