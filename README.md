@@ -105,6 +105,13 @@ If the server is on a home network, run a second copy somewhere public with
 connects back, so nothing at home is opened to the internet. Restarts from the mirror are
 off unless both sides turn them on. See [docs/mirror.md](docs/mirror.md).
 
+## Grafana
+
+Altarwatch gives its readings to Prometheus at `/metrics`, and
+[grafana/enshrouded.json](grafana/enshrouded.json) is a dashboard made for them: who's been on,
+how the server runs, the Flame Altars on a map, and what's been built. It also lets you alert
+when the server is down or a backup is late. See [docs/grafana.md](docs/grafana.md).
+
 ## How it works
 
 - **The world** comes from the save, decoded by

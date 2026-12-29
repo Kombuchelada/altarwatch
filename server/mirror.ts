@@ -34,6 +34,8 @@ export function createMirror(now: () => number = Date.now) {
   return {
     history,
     state: () => ({ snapshot, events, lastPush }),
+    /** Whether the host has pushed lately. */
+    reporting: fresh,
     /** Whether the host, reporting now, will take a restart from here. */
     hostTakesControls: () => fresh() && hostControls,
 

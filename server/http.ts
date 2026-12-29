@@ -6,6 +6,7 @@
 //   POST /api/logout                ends the session                  (same origin)
 //   POST /api/actions/<action>      restart | stop | start            (session, same origin, JSON)
 //   POST /api/ingest                the host's push (mirror mode)     (Bearer token)
+//   GET  /metrics                   the newest reading, for Prometheus (metrics.ts)
 //   GET  /healthz                   ok
 
 import { readFile } from 'node:fs/promises';
@@ -14,6 +15,7 @@ import { extname, normalize, resolve } from 'node:path';
 import { rangeOf } from './answer.ts';
 import { same, type Auth } from './auth.ts';
 import { Refusal } from './control.ts';
+import { METRICS_TYPE, metricsOf } from './metrics.ts';
 import type { Mirror } from './mirror.ts';
 import type { IngestBody, RelayStatus } from './relay.ts';
 import type { Backend } from './sampler.ts';
@@ -111,6 +113,18 @@ export function createApp(options: { side: Side; auth: Auth; publicDir: string }
     return backend.answer(range, { controls: { enabled: auth.enabled && backend.controllable, signedIn }, ...(relay ? { relay } : {}) });
   }
 
+  async function metrics(): Promise<string> {
+    if (side.mode === 'mirror') {
+      const { snapshot, lastPush } = side.mirror.state();
+      // A host that stopped reporting has no readings: old ones would look current.
+      const reporting = side.mirror.reporting();
+      return metricsOf({ sample: (reporting && side.mirror.history.latest()) || null, snapshot: reporting ? snapshot : null, lastAt: lastPush });
+    }
+    const backend = await side.backend;
+    const snapshot = backend.snapshot();
+    return metricsOf({ sample: backend.history.latest() ?? null, snapshot, lastAt: snapshot?.at ?? null });
+  }
+
   async function act(action: Action): Promise<{ status: number; message: string }> {
     if (side.mode === 'mirror') return side.mirror.ask(action);
     const backend = await side.backend;
@@ -127,6 +141,7 @@ export function createApp(options: { side: Side; auth: Auth; publicDir: string }
     const method = req.method ?? 'GET';
 
     if (path === '/healthz') return send(res, 200, 'ok', { 'content-type': 'text/plain' });
+    if (path === '/metrics' && method === 'GET') return send(res, 200, await metrics(), { 'content-type': METRICS_TYPE });
 
     if (path === '/api/ingest' && method === 'POST' && side.mode === 'mirror') {
       const header = req.headers.authorization ?? '';
