@@ -19,7 +19,9 @@ export function createDocker(socketPath: string): Docker {
   return {
     call(method, path, timeoutMs) {
       return new Promise((done, fail) => {
-        const req = request({ socketPath, method, path, headers: { host: 'docker' }, timeout: timeoutMs }, (res) => {
+        // A connection of its own for each call. Node drops a kept one after 5 s idle, and the
+        // sampler calls every 5 s: the drop would land on the new request as a timeout.
+        const req = request({ socketPath, method, path, headers: { host: 'docker' }, timeout: timeoutMs, agent: false }, (res) => {
           const chunks: Buffer[] = [];
           res.on('data', (chunk: Buffer) => chunks.push(chunk));
           res.on('end', () => done({ status: res.statusCode ?? 0, body: Buffer.concat(chunks).toString('utf8') }));
