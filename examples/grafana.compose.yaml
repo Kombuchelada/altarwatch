@@ -5,8 +5,8 @@
 #   docker compose -f mornedhels.compose.yaml -f grafana.compose.yaml up -d
 #
 # Then open http://<this machine>:3000, sign in as admin / admin (Grafana asks
-# for a new password), and import ../grafana/enshrouded.json: Dashboards, New,
-# Import. Prometheus is already set up as the data source.
+# for a new password), and import dashboard 26310: Dashboards, New, Import.
+# Prometheus is already set up as the data source.
 
 services:
   prometheus:
